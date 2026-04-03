@@ -1,1 +1,1 @@
-alias l="ls -lt"
+alias l="ls -lat"
