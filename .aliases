@@ -1,1 +1,2 @@
 alias l="ls -lat"
+alias c="xclip -selection clipboard"
