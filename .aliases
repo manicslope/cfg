@@ -1,2 +1,8 @@
 alias l="ls -lat"
-alias c="xclip -selection clipboard"
+c() { echo $1 | xclip -selection clipboard }
+cn() { echo -n $1 | xclip -selection clipboard }
+cl() {
+	sel=$(fzf --no-sort --layout=reverse < "$1")
+	[ -z "$sel" ] && return 0
+	cn $sel
+}
