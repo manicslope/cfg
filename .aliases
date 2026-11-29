@@ -6,12 +6,13 @@ cn() {
     tr -d '\n' | c
 }
 # Run command for given line
-#rl() {
-#	sel=$(fzf --no-sort --layout=reverse < "$2")
-#	[ -z "$sel" ] && return 0
-#	"$1" $sel
-#}
+rl() {
+	sel=$(fzf --no-sort --layout=reverse < "$2")
+	[ -z "$sel" ] && return 0
+	#"$1" $sel
+	echo $sel | "$1"
+}
 # Copy one line w/o linebreak
-#cl() {
-#	rl cn $1
-#}
+cl() {
+	rl cn $1
+}
