@@ -18,8 +18,8 @@ cn() {
 rl() {
 	sel=$(fzf --no-sort --layout=reverse < "$2")
 	[ -z "$sel" ] && return 0
-	"$1" $sel
-	#echo $sel | "$1"
+	$1 $sel
+
 }
 # Copy one line w/o linebreak
 cl() {
