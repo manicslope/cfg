@@ -1,8 +1,17 @@
 alias l="ls -lat"
-c() { echo $1 | xclip -selection clipboard }
-cn() { echo -n $1 | xclip -selection clipboard }
-cl() {
-	sel=$(fzf --no-sort --layout=reverse < "$1")
-	[ -z "$sel" ] && return 0
-	cn $sel
+c() {
+	xclip -selection clipboard
 }
+cn() {
+    tr -d '\n' | c
+}
+# Run command for given line
+#rl() {
+#	sel=$(fzf --no-sort --layout=reverse < "$2")
+#	[ -z "$sel" ] && return 0
+#	"$1" $sel
+#}
+# Copy one line w/o linebreak
+#cl() {
+#	rl cn $1
+#}
