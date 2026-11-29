@@ -9,10 +9,10 @@ c() {
 }
 cn() {
 	if [ -z "$1" ]; then
-		tr -d '\n' | c
+		tr -d '\r\n' | c
 		return 0
 	fi
-	echo -n $1 | c
+	echo -n $1 | tr -d '\r\n' | c
 }
 # Run command for given line
 rl() {
